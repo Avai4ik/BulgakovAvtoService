@@ -11,7 +11,7 @@ namespace BulgakovAvtoService
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class Service
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -20,13 +20,27 @@ namespace BulgakovAvtoService
             this.ClientService = new HashSet<ClientService>();
             this.ServicePhoto = new HashSet<ServicePhoto>();
         }
-    
+
         public int ID { get; set; }
         public string Title { get; set; }
         public string MainImagePath { get; set; }
         public string DurationInSeconds { get; set; }
         public decimal Cost { get; set; }
-        public double Discount { get; set; }
+
+        public Nullable<double> Discount { get; set; }
+        
+        
+        
+        
+        
+
+        public int DiscountInt
+        {
+            get
+            {
+                return (int)(Discount * 100);
+            }
+        }
         public string Description { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
